@@ -1218,13 +1218,17 @@ Buttons
     hide destroyInfWall05
     show destroyWall
     hide resetUnlock
+    lose resetUnlock
     hide reset
     hide finalWallUnlock
+    lose finalWallUnlock
     hide lastBuilding
     hide singularityBuilding
     hide begginingUpgrade
+    lose begginingUpgrade
     hide edgeBeing
     hide edgeBeingUnlock
+    lose edgeBeingUnlock
     buildings is buildings+building
     building is 0
     nothing is nothing+puncher
@@ -2174,6 +2178,10 @@ Buildings
     if (resetTimes>0) show resetTimes
   end
   on load:
+    if (have resetUnlock) show reset
+    if (have finalWallUnlock) show lastBuilding
+    if (have begginingUpgrade) show singularityBuilding
+    if (have edgeBeingUnlock) show edgeBeing
     wdHandPrevious is handDamage
     wdHandRate is 0
   end
